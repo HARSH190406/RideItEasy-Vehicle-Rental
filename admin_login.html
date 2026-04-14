@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login - RideITeasy</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(rgba(13, 13, 13, 0.85), rgba(13, 13, 13, 0.95)), url('https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?auto=format&fit=crop&q=80&w=1600') center/cover;
+      padding: 2rem;
+    }
+    .form-group { margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem;}
+    .form-group input { width: 100%; box-sizing: border-box; }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <div class="login-header">
+      <h1>RideITeasy Admin</h1>
+      <p id="authSubtitle">Admin portal login.</p>
+    </div>
+
+    <form id="ownerLoginForm" class="login-form active" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label for="ownerEmail">Owner Email</label>
+        <input type="email" id="ownerEmail" placeholder="admin@rideiteasy.com" required>
+      </div>
+      <div class="form-group">
+        <label for="ownerPassword">Password</label>
+        <input type="password" id="ownerPassword" placeholder="Enter password (admin123)" required>
+      </div>
+      <button type="submit" class="btn" style="border-color: #ff3366; color: white;">Access Dashboard</button>
+      <div style="text-align: center; margin-top: 1.5rem;">
+        <a href="login.html" style="color: #aaa; text-decoration: none; font-size: 0.9rem;">← Back to Role Selection</a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    async function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('ownerEmail').value;
+      const password = document.getElementById('ownerPassword').value;
+      const role = 'owner';
+      
+      try {
+        const response = await fetch('http://localhost:3000/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password, role })
+        });
+        const data = await response.json();
+        if (response.ok) {
+          localStorage.setItem('user', JSON.stringify(data.user));
+          alert(data.message);
+          window.location.href = 'admin.html';
+        } else {
+          alert('Error: ' + data.error);
+        }
+      } catch (err) {
+        alert('Server is offline!');
+      }
+    }
+  </script>
+</body>
+</html>

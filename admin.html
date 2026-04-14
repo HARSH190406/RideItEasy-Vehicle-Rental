@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Dashboard - RideITeasy</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="admin-header">
+    <h1>RideITeasy - Owner Panel</h1>
+    <nav>
+      <ul>
+        <li><a href="admin.html">Dashboard</a></li>
+        <li><a href="index.html">View Site</a></li>
+        <li><a href="#" onclick="localStorage.removeItem('user'); window.location.href='login.html';">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <h3>Total Earnings (All Time)</h3>
+        <div class="value" id="statsEarnings">₹0</div>
+      </div>
+      <div class="stat-card">
+        <h3>Booked Vehicles</h3>
+        <div class="value" id="statsBooked" style="color: var(--danger-color);">0</div>
+      </div>
+      <div class="stat-card">
+        <h3>Available Vehicles</h3>
+        <div class="value" id="statsAvailable" style="color: var(--success-color);">0</div>
+      </div>
+    </div>
+
+    <div class="dashboard-grid">
+      
+      <!-- Bookings Table Section -->
+      <section class="panel">
+        <h2>Customer Bookings Directory</h2>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Booking ID</th>
+                <th>Customer / Contacts</th>
+                <th>Mobile Number</th>
+                <th>Vehicle Booked</th>
+                <th>Total Cost</th>
+                <th>Time Remaining</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminBookingTable">
+              <!-- Dynamically Populated by admin_script.js -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Add New Vehicle Section -->
+      <section class="panel" id="addVehiclePanel">
+        <h2>➕ Add New Vehicle</h2>
+        <form id="addVehicleForm" class="add-vehicle-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="vehicleModel">Vehicle Model *</label>
+              <input type="text" id="vehicleModel" placeholder="e.g. Yamaha R15" required>
+            </div>
+            <div class="form-group">
+              <label for="vehicleType">Vehicle Type *</label>
+              <select id="vehicleType" required>
+                <option value="">Select Type</option>
+                <option value="Bike">🏍️ Bike</option>
+                <option value="Scooty">🛵 Scooty</option>
+                <option value="Car">🚗 Car</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="vehiclePrice">Price per Hour (₹) *</label>
+              <input type="number" id="vehiclePrice" placeholder="e.g. 200" min="1" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Vehicle Photo</label>
+            <div class="image-upload-area" id="imageUploadArea">
+              <input type="file" id="vehicleImage" accept="image/*" hidden>
+              <div class="upload-placeholder" id="uploadPlaceholder">
+                <div class="upload-icon">📷</div>
+                <p><strong>Click to upload</strong> or drag & drop</p>
+                <span>JPG, PNG, GIF, WEBP — Max 5MB</span>
+              </div>
+              <div class="upload-preview" id="uploadPreview" style="display:none;">
+                <img id="previewImg" src="" alt="Preview">
+                <button type="button" class="remove-image-btn" id="removeImageBtn">✕</button>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn" id="addVehicleBtn">
+            <span id="addBtnText">Add Vehicle to Fleet</span>
+          </button>
+          <div id="addVehicleMsg" class="form-message"></div>
+        </form>
+      </section>
+
+      <!-- Manage Vehicles Section -->
+      <section class="panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 1.5rem;">
+          <h2 style="border: none; padding: 0; margin: 0;">Live Inventory Status</h2>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Veh. ID</th>
+                <th>Image</th>
+                <th>Model</th>
+                <th>Type</th>
+                <th>Price/Hr</th>
+                <th>Availability</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminVehicleTable">
+              <!-- Dynamically Populated -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Payments Tracking Section -->
+      <section class="panel">
+        <h2>Customer Payments Overview</h2>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Payment ID</th>
+                <th>Customer</th>
+                <th>Booking ID</th>
+                <th>Amount</th>
+                <th>Timing</th>
+                <th>Status</th>
+                <th>Bank Details</th>
+              </tr>
+            </thead>
+            <tbody id="adminPaymentsTable">
+              <!-- Dynamically Populated -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="admin_script.js"></script>
+</body>
+</html>

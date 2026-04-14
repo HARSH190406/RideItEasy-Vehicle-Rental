@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RideITeasy - Rent Bikes, Scooties & Cars</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <h1>RideITeasy</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#vehicles">Vehicles</a></li>
+        <li><a href="#bookings">My Bookings</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="login.html" class="btn btn-outline" style="padding: 0.5rem 1rem; width: auto; margin-top: -0.5rem;">Login / Sign Up</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h2>Your Journey, Your Choice</h2>
+    <p>Rent premium Bikes, Scooties, and Cars at the best prices. Experience smart and reliable mobility today.</p>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container" id="vehicles">
+    
+    <!-- Filters -->
+    <div class="filters">
+      <div>
+        <strong>Filter Vehicles:</strong>
+        <select id="typeFilter" aria-label="Filter by Type">
+          <option value="all">All Types</option>
+          <option value="Bike">Bike</option>
+          <option value="Scooty">Scooty</option>
+          <option value="Car">Car</option>
+        </select>
+        <select id="priceFilter" aria-label="Filter by Price">
+          <option value="all">Any Price</option>
+          <option value="low">Under ₹300/hr</option>
+          <option value="high">₹300/hr and above</option>
+        </select>
+      </div>
+      <div>
+        <button id="applyFilters" class="btn btn-outline" style="width: auto;">Apply Filters</button>
+      </div>
+    </div>
+
+    <!-- Vehicles Grid -->
+    <div class="vehicle-grid" id="vehicleGrid">
+      <!-- Cards will be populated dynamically by JavaScript -->
+      <p style="text-align: center; font-size: 1.2rem; margin-top: 2rem;">Loading vehicles...</p>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
